@@ -1,0 +1,344 @@
+/* =====================================
+   PREMIUM NAVBAR - PIONEER CONSULTANTS
+===================================== */
+
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  background: rgba(17, 29, 42, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.3s ease;
+}
+
+/* NAVBAR CONTAINER */
+
+.navbar-container {
+  width: 90%;
+  max-width: 1400px;
+  min-height: 88px;
+  margin: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* =====================================
+   COMPANY LOGO
+===================================== */
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none;
+  flex-shrink: 0;
+
+  transition: transform 0.3s ease;
+}
+
+.navbar-logo:hover {
+  transform: translateY(-2px);
+}
+
+.navbar-logo-image {
+  width: 190px;
+  height: 68px;
+
+  object-fit: contain;
+  object-position: left center;
+
+  display: block;
+}
+
+/* =====================================
+   NAVIGATION LINKS
+===================================== */
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.navbar-links > a {
+  position: relative;
+
+  color: #e8edf3;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+
+  text-decoration: none;
+  transition: color 0.3s ease;
+
+  padding: 10px 0;
+}
+
+/* ANIMATED UNDERLINE */
+
+.navbar-links > a:not(.navbar-mobile-quote)::after {
+  content: "";
+
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 0;
+  height: 2px;
+
+  background: #e08a4d;
+  transition: width 0.3s ease;
+}
+
+.navbar-links > a:not(.navbar-mobile-quote):hover {
+  color: #e08a4d;
+}
+
+.navbar-links > a:not(.navbar-mobile-quote):hover::after {
+  width: 100%;
+}
+
+/* =====================================
+   GET A QUOTE BUTTON
+===================================== */
+
+.navbar-quote {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+
+  padding: 14px 23px;
+
+  background: #c66a32;
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  text-decoration: none;
+
+  border: 1px solid #c66a32;
+  border-radius: 3px;
+
+  box-shadow: 0 5px 15px rgba(198, 106, 50, 0.18);
+
+  transition: all 0.3s ease;
+}
+
+.navbar-quote svg {
+  transition: transform 0.3s ease;
+}
+
+.navbar-quote:hover {
+  background: #ffffff;
+  color: #172536;
+  border-color: #ffffff;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-quote:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* =====================================
+   MOBILE MENU BUTTON
+===================================== */
+
+.navbar-menu-button {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 43px;
+  height: 43px;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+
+  color: #ffffff;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.navbar-menu-button:hover {
+  background: #c66a32;
+  border-color: #c66a32;
+}
+
+/* MOBILE QUOTE HIDDEN ON DESKTOP */
+
+.navbar-mobile-quote {
+  display: none;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 1100px) {
+  .navbar-container {
+    width: 92%;
+  }
+
+  .navbar-logo-image {
+    width: 165px;
+  }
+
+  .navbar-links {
+    gap: 22px;
+  }
+
+  .navbar-links > a {
+    font-size: 13px;
+  }
+
+  .navbar-quote {
+    padding: 12px 16px;
+    font-size: 12px;
+  }
+}
+
+/* =====================================
+   MOBILE NAVIGATION
+===================================== */
+
+@media (max-width: 768px) {
+  .navbar-container {
+    width: 90%;
+    min-height: 76px;
+  }
+
+  .navbar-logo-image {
+    width: 160px;
+    height: 58px;
+  }
+
+  .navbar-quote {
+    display: none;
+  }
+
+  .navbar-menu-button {
+    display: flex;
+  }
+
+  .navbar-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 0;
+    padding: 10px 5% 22px;
+
+    background: #172536;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+
+    transition: all 0.3s ease;
+  }
+
+  .navbar-links.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .navbar-links > a {
+    padding: 16px 8px;
+    font-size: 15px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .navbar-links > a:not(.navbar-mobile-quote)::after {
+    display: none;
+  }
+
+  .navbar-links > a:hover {
+    color: #e08a4d;
+    padding-left: 15px;
+  }
+
+  /* MOBILE QUOTE BUTTON */
+
+  .navbar-mobile-quote {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-top: 18px;
+    padding: 14px 18px !important;
+
+    background: #c66a32;
+    color: #ffffff !important;
+
+    border: none !important;
+    border-radius: 3px;
+  }
+
+  .navbar-mobile-quote:hover {
+    background: #ffffff;
+    color: #172536 !important;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 400px) {
+  .navbar-container {
+    min-height: 70px;
+  }
+
+  .navbar-logo-image {
+    width: 140px;
+    height: 52px;
+  }
+
+  .navbar-menu-button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .navbar-logo,
+  .navbar-links,
+  .navbar-links > a,
+  .navbar-quote {
+    transition: none;
+  }
+}

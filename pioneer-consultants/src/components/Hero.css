@@ -1,0 +1,158 @@
+.hero {
+  width: 100%;
+  min-height: 100vh;
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  background-image: url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2000&q=90");
+
+  background-size: cover;
+  background-position: center;
+
+  color: white;
+}
+
+/* DARK OVERLAY */
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    rgba(8, 17, 27, 0.85),
+    rgba(8, 17, 27, 0.58),
+    rgba(8, 17, 27, 0.25)
+  );
+}
+
+/* HERO CONTENT */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  padding: 130px 7% 70px;
+}
+
+.hero-subtitle {
+  color: #ed963c;
+
+  font-size: 19px;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  margin-bottom: 30px;
+}
+
+.hero-content h1 {
+  font-size: clamp(48px, 6.5vw, 88px);
+
+  font-weight: 800;
+  line-height: 1.1;
+
+  max-width: 1150px;
+
+  margin-bottom: 30px;
+}
+
+.hero-description {
+  font-size: 24px;
+  line-height: 1.6;
+
+  max-width: 850px;
+
+  color: #eeeeee;
+
+  margin-bottom: 40px;
+}
+
+/* BUTTONS */
+
+.hero-buttons {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 18px;
+
+  padding: 20px 35px;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  border-radius: 5px;
+
+  transition: 0.3s;
+}
+
+.primary-btn {
+  background: #e17b0c;
+  color: white;
+}
+
+.primary-btn:hover {
+  background: #bd6506;
+  transform: translateY(-3px);
+}
+
+.secondary-btn {
+  border: 2px solid white;
+  color: white;
+}
+
+.secondary-btn:hover {
+  background: white;
+  color: #172b3d;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+  .hero {
+    min-height: 90vh;
+    background-position: 60% center;
+  }
+
+  .hero-content {
+    padding: 120px 6% 60px;
+  }
+
+  .hero-subtitle {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .hero-content h1 {
+    font-size: 46px;
+  }
+
+  .hero-description {
+    font-size: 17px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-btn {
+    padding: 16px 23px;
+    font-size: 15px;
+  }
+
+}
